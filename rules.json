@@ -1,0 +1,27 @@
+{
+  "rules": [
+    {
+      "action": "BLOCK",
+      "dst_port": 23,
+      "protocol": "TCP",
+      "description": "Block Telnet (insecure, unencrypted remote login)"
+    },
+    {
+      "action": "BLOCK",
+      "dst_port": 445,
+      "protocol": "TCP",
+      "description": "Block SMB (common ransomware propagation vector, e.g. WannaCry)"
+    },
+    {
+      "action": "BLOCK",
+      "src_ip": "203.0.113.0/24",
+      "description": "Block known malicious test subnet (RFC5737 documentation range used as example)"
+    },
+    {
+      "action": "BLOCK",
+      "dst_port": 3389,
+      "protocol": "TCP",
+      "description": "Block RDP from untrusted external sources"
+    }
+  ]
+}
